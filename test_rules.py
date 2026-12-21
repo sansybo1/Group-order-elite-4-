@@ -49,8 +49,9 @@ def test_person_share_with_decimal_delivery():
     
 def test_person_share_with_zero_people():
     with pytest.raises(ZeroDivisionError):
+        person_share(50, 12, 0)
+
 
 def test_person_share_with_zero_delivery():
     result = person_share(50, 0, 2)
     assert result == 50
-        person_share(50, 12, 0)    
