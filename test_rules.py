@@ -1,6 +1,6 @@
 import pytest
 
-from rules import can_create, order_status
+from rules import can_create, order_status, person_share
 
 # LIMIT_CASES: test the boundaries for people and minimum order total
 LIMIT_CASES = [
