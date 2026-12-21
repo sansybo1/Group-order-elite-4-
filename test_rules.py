@@ -34,10 +34,15 @@ def test_special_rule(total_sar: int, expected: str) -> None:
 @pytest.mark.parametrize(
     "items_sar, delivery_sar, people, expected",
     [
-        (50, 12, 2, 56),  # equal delivery split between two people
-        (75, 15, 3, 80),  # equal delivery split between three people
+        (50, 12, 2, 56),
+        (75, 15, 3, 80),
     ],
 )
 def test_person_share(items_sar: int, delivery_sar: int, people: int, expected: float) -> None:
     result = person_share(items_sar, delivery_sar, people)
     assert result == expected
+
+
+def test_person_share_with_decimal_delivery():
+    result = person_share(50, 12.5, 2)
+    assert result == 56.25
