@@ -27,3 +27,8 @@ def test_limits(people: int, total_sar: int, expected: bool) -> None:
 def test_special_rule(total_sar: int, expected: str) -> None:
     result = order_status(total_sar)
     assert result == expected
+
+
+def test_person_share_with_decimal_delivery():
+    result = person_share(50, 12.5, 2)
+    assert result == 56.25
