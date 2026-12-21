@@ -7,6 +7,8 @@ LIMIT_CASES = [
     (2, 100, True),  # TC1: exact minimums
     (1, 100, False),  # TC2: one person below minimum
     (3, 150, True),  # existing example
+    (6, 300, True),  # TC5: maximum allowed people
+    (7, 300, False),  # TC6: above maximum allowed people
 ]
 
 # SPECIAL_CASES: total below minimum and exactly at minimum
