@@ -26,6 +26,6 @@ def order_status(total_sar: int) -> str:
     "ready"   the total is still at or above the minimum
     "on_hold" the total dropped below the minimum
     """
-    if total_sar < MIN_PEOPLE:
+    if total_sar < MIN_ORDER_SAR:
         return "on_hold"
     return "ready"
