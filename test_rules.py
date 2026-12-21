@@ -46,3 +46,7 @@ def test_person_share(items_sar: int, delivery_sar: int, people: int, expected: 
 def test_person_share_with_decimal_delivery():
     result = person_share(50, 12.5, 2)
     assert result == 56.25
+    
+def test_person_share_with_zero_people():
+    with pytest.raises(ZeroDivisionError):
+        person_share(50, 12, 0)    
