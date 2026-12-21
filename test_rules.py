@@ -1,6 +1,6 @@
 import pytest
 
-from rules import can_create, order_status
+from rules import can_create, order_status, person_share
 
 # LIMIT_CASES: test the boundaries for people and minimum order total
 LIMIT_CASES = [
@@ -26,4 +26,16 @@ def test_limits(people: int, total_sar: int, expected: bool) -> None:
 @pytest.mark.parametrize("total_sar, expected", SPECIAL_CASES)
 def test_special_rule(total_sar: int, expected: str) -> None:
     result = order_status(total_sar)
+    assert result == expected
+
+
+@pytest.mark.parametrize(
+    "items_sar, delivery_sar, people, expected",
+    [
+        (50, 12, 2, 56),  # equal delivery split between two people
+        (75, 15, 3, 80),  # equal delivery split between three people
+    ],
+)
+def test_person_share(items_sar: int, delivery_sar: int, people: int, expected: float) -> None:
+    result = person_share(items_sar, delivery_sar, people)
     assert result == expected
