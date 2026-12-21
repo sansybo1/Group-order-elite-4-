@@ -7,6 +7,8 @@ LIMIT_CASES = [
     (2, 100, True),  # TC1: exact minimums
     (1, 100, False),  # TC2: one person below minimum
     (3, 150, True),  # existing example
+    (6, 300, True),  # TC5: maximum allowed people
+    (7, 300, False),  # TC6: above maximum allowed people
 ]
 
 # SPECIAL_CASES: total below minimum and exactly at minimum
@@ -26,6 +28,18 @@ def test_limits(people: int, total_sar: int, expected: bool) -> None:
 @pytest.mark.parametrize("total_sar, expected", SPECIAL_CASES)
 def test_special_rule(total_sar: int, expected: str) -> None:
     result = order_status(total_sar)
+    assert result == expected
+
+
+@pytest.mark.parametrize(
+    "items_sar, delivery_sar, people, expected",
+    [
+        (50, 12, 2, 56),
+        (75, 15, 3, 80),
+    ],
+)
+def test_person_share(items_sar: int, delivery_sar: int, people: int, expected: float) -> None:
+    result = person_share(items_sar, delivery_sar, people)
     assert result == expected
 
 
